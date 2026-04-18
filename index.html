@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ein einfaches Dashboard mit LLM-Unterstützung entwickeln</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --box-bg: #ffffff;
+            --border-color: #e0e6ed;
+            --code-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .step-section {
+            background: var(--box-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .step-section h2 {
+            margin-top: 0;
+            color: var(--secondary-color);
+            font-size: 1.4em;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        h3 {
+            color: var(--primary-color);
+            font-size: 1.1em;
+            margin-top: 25px;
+        }
+
+        ul {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .prompt-box {
+            background-color: #f0f4f8;
+            border-left: 4px solid var(--secondary-color);
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            border-radius: 0 4px 4px 0;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.95em;
+            color: #2c3e50;
+        }
+
+        .notice-box {
+            background-color: #fff9e6;
+            border-left: 4px solid #f1c40f;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .reflection-box {
+            background-color: #e8f5e9;
+            border-left: 4px solid #2ecc71;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .reflection-box h3 {
+            margin-top: 0;
+            color: #27ae60;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Ein einfaches Dashboard mit Unterstützung eines Large Language Models entwickeln</h1>
+    </header>
+
+    <div class="container">
+        
+        <div class="step-section">
+            <h2>Schritt 1: Das biologische Konzept klären</h2>
+            <p>Bevor ein Large Language Model genutzt wird, sollte zunächst das zugrunde liegende biologische bzw. systemische Konzept geklärt werden. Ein digitales Werkzeug kann nur dann sinnvoll unterstützen, wenn die fachliche Logik vorab festgelegt ist.</p>
+            <p>Dafür genügt zunächst ein einfaches Modell mit wenigen Variablen und klaren Zusammenhängen.</p>
+            
+            <h3>Beispiel:</h3>
+            <ul>
+                <li><strong>Variable 1:</strong> infizierte Schüler:innen (Startwert: 2)</li>
+                <li><strong>Variable 2:</strong> Maskenvorrat (Startwert: 100)</li>
+            </ul>
+            
+            <h3>Mögliche Regel:</h3>
+            <p>Der Maskenvorrat sinkt pro Woche um 20 Einheiten. Sobald kein Maskenvorrat mehr vorhanden ist, steigt die Zahl der Infizierten deutlich stärker an.</p>
+            
+            <p>Entscheidend ist also zunächst nicht der Code, sondern die fachliche Überlegung: <em>Welche Größen sollen dargestellt werden und wie hängen sie zusammen?</em></p>
+        </div>
+
+        <div class="step-section">
+            <h2>Schritt 2: Einen geeigneten Prompt formulieren</h2>
+            <p>Auf dieser Grundlage kann ein Large Language Model (z. B. ChatGPT, Claude oder Gemini) gezielt angesteuert werden. Je klarer die fachlichen Vorgaben formuliert sind, desto eher entsteht ein brauchbares Ergebnis.</p>
+            
+            <h3>Beispiel für einen Prompt:</h3>
+            <div class="prompt-box">
+                Sie sind ein erfahrener Webentwickler. Ich bin Biologe. Wir entwickeln gemeinsam ein einfaches Schul-Dashboard als HTML-Datei, in der HTML, CSS und JavaScript in einer einzigen Datei enthalten sind.<br><br>
+                Das Dashboard soll ein modernes Layout mit zwei Kacheln und einem zentralen Button „Eine Woche simulieren“ haben.<br><br>
+                <strong>Variablen:</strong>
+                <ul>
+                    <li>Infizierte (Startwert: 2, Farbe: Rot)</li>
+                    <li>Maskenvorrat in % (Startwert: 100, Farbe: Grün)</li>
+                </ul>
+                <strong>Logik:</strong><br>
+                Bei jedem Klick auf den Button sinkt der Maskenvorrat um 20. Die Zahl der Infizierten steigt zunächst pro Klick um 3. Wenn der Maskenvorrat 0 oder weniger erreicht, verdoppelt sich die Zahl der Infizierten bei jedem weiteren Klick.<br><br>
+                Geben Sie nur den vollständigen HTML-Code aus.
+            </div>
+            <p>Der Prompt kann anschließend an die eigenen Ideen angepasst werden.</p>
+        </div>
+
+        <div class="step-section">
+            <h2>Schritt 3: Den erzeugten Code im Browser testen</h2>
+            <p>Das Large Language Model gibt nun einen Code aus. Dieser kann in eine einfache HTML-Datei übernommen und im Browser geöffnet werden.</p>
+            
+            <h3>Vorgehen:</h3>
+            <ul>
+                <li>Den vollständigen Code kopieren</li>
+                <li>In ein einfaches Textprogramm einfügen (z. B. Editor / Notepad oder TextEdit)</li>
+                <li>Die Datei als .html speichern, z. B. unter dem Namen <code>mein-dashboard.html</code></li>
+                <li>Die Datei im Browser öffnen und die Funktionen testen</li>
+            </ul>
+            <p>So lässt sich aus dem Textoutput des Modells ein direkt nutzbares Dashboard erzeugen.</p>
+        </div>
+
+        <div class="step-section">
+            <h2>Schritt 4: Die fachliche Logik im Code wiederfinden</h2>
+            <p>Auch wenn der Code mit Unterstützung eines Large Language Models entstanden ist, sollte nachvollzogen werden, wo die fachlichen Regeln im Programm enthalten sind. Entscheidend ist dabei vor allem der Bereich <code>&lt;script&gt;</code>, also der Teil, in dem das JavaScript steht.</p>
+            
+            <p>Dort werden in der Regel</p>
+            <ul>
+                <li>Startwerte festgelegt,</li>
+                <li>Veränderungen berechnet</li>
+                <li>und Wenn-Dann-Regeln umgesetzt.</li>
+            </ul>
+            
+            <h3>Beispiel:</h3>
+<pre>
+let infizierte = 2;
+let maskenVorrat = 100;
+
+function simuliereWoche() {
+    maskenVorrat = maskenVorrat - 20;
+
+    if (maskenVorrat <= 0) {
+        infizierte = infizierte * 2;
+        maskenVorrat = 0;
+    } else {
+        infizierte = infizierte + 3;
+    }
+}
+</pre>
+            <p>An dieser Stelle lässt sich gut erkennen, wie biologische oder systemische Annahmen in ein digitales Modell übersetzt werden.</p>
+        </div>
+
+        <div class="step-section">
+            <h2>Schritt 5: Das Dashboard schrittweise weiterentwickeln</h2>
+            <p>Ein erstes Dashboard ist meist noch sehr einfach. Es kann deshalb in weiteren Schritten überarbeitet und erweitert werden. Dabei ist es sinnvoll, nicht alles auf einmal zu verändern, sondern jeweils nur einzelne Aspekte anzupassen.</p>
+            
+            <h3>Mögliche nächste Schritte sind zum Beispiel:</h3>
+            <ul>
+                <li>eine zusätzliche Kachel für die Luftqualität ergänzen,</li>
+                <li>einen zweiten Button für Stoßlüften einbauen,</li>
+                <li>Grenzwerte festlegen,</li>
+                <li>weitere Variablen oder Schutzmaßnahmen integrieren.</li>
+            </ul>
+            
+            <h3>Beispiel für Anschluss-Prompts:</h3>
+            <ul>
+                <li><em>„Ergänzen Sie eine dritte Kachel für die Luftqualität (CO₂).“</em></li>
+                <li><em>„Fügen Sie einen zweiten Button ‚Stoßlüften‘ ein. Beim Klicken soll der CO₂-Wert sinken.“</em></li>
+                <li><em>„Begrenzen Sie die Zahl der Infizierten auf maximal 1000.“</em></li>
+            </ul>
+            <p>So entsteht schrittweise ein differenzierteres Dashboard.</p>
+        </div>
+
+        <div class="notice-box">
+            <strong>Hinweis:</strong> Auch wenn ein Large Language Model den Code formuliert, bleibt die fachliche Verantwortung bei den Lernenden. Entscheidend ist daher nicht nur, dass ein Dashboard funktioniert, sondern auch, ob die zugrunde gelegten Annahmen biologisch und systemisch sinnvoll sind.<br><br>
+            Es empfiehlt sich außerdem, funktionierende Zwischenstände regelmäßig zu sichern, damit frühere Versionen bei Bedarf wiederhergestellt werden können.
+        </div>
+
+        <div class="reflection-box">
+            <h3>Reflexionsfrage</h3>
+            <p>Welche fachlichen Annahmen stecken in Ihrem Dashboard, und an welchen Stellen handelt es sich um starke Vereinfachungen?</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Materialien zur Pandemieresilienz & Pandemic Preparedness</p>
+    </footer>
+
+</body>
+</html>
